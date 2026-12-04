@@ -697,6 +697,18 @@ class VocabularyConfig extends BaseConfig
     }
 
     /**
+     * Returns the vocabulary-specific number of days to look back for changes
+     * when creating the change list (Changes tab), overriding the global
+     * skosmos:changeListCutoffDays value. A value of 0 disables the cutoff.
+     * @return int|null the configured value, or null if not set for this vocabulary
+     */
+    public function getChangeListCutoffDays()
+    {
+        $value = $this->getLiteral('skosmos:changeListCutoffDays', null);
+        return isset($value) ? (int) $value : null;
+    }
+
+    /**
      * Returns the vocabulary dc:type value(s) with their labels and uris, if set in the vocabulary configuration.
      * @return array of objects or an empty array
      */
@@ -783,5 +795,15 @@ class VocabularyConfig extends BaseConfig
 
         trigger_error("Property order for vocabulary '{$this->getShortName()}' unknown, using default order", E_USER_WARNING);
         return self::DEFAULT_PROPERTY_ORDER;
+    }
+
+    /**
+     * Returns the result distinguisher property path in case of a shared prefLabel for this vocabulary,
+     * or null if not set.
+     * @return string Result distinguisher property path or null
+     */
+    public function getResultDistinguisher()
+    {
+        return $this->getLiteral("skosmos:resultDistinguisher");
     }
 }
