@@ -1,4 +1,4 @@
-FROM maven:3.9-eclipse-temurin-22-alpine AS builder
+FROM maven:3.10-eclipse-temurin-25-alpine AS builder
 
 WORKDIR /app
 
@@ -7,7 +7,7 @@ COPY ./apps/skosmos-store/src ./src
 
 RUN mvn clean install
 
-FROM eclipse-temurin:22-jre-alpine
+FROM eclipse-temurin:25-jre-alpine
 
 ARG USER=default
 ENV HOME=/home/$USER

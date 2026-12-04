@@ -34,17 +34,16 @@
 {% for plugin, files in request.plugins.pluginsCSS %}{% for file in files %}<link href="{{ file }}" media="screen, print" rel="stylesheet" type="text/css">{% endfor %}{% endfor %}
 </head>
 <body class="{% if pageType =='landing' %}bg-white frontpage-logo{% else %}{% if pageType == 'concept' or pageType == 'vocab-home' %}bg-medium vocab-{{ request.vocabid }}{% else %}bg-light{% endif %}{% endif %}">
+  <a id="skiptocontent" class="visually-hidden-focusable" href="{{ request.langurl }}{% if pageType in ['landing', 'about', 'feedback'] %}#main-container{% else %}#main-content{% endif %}">{{ "Skip to main"|trans }}</a>
   <header>
-    <a class="visually-hidden" id="skiptocontent" href="{{ request.langurl }}#maincontent">Skip to main</a>
     <div class="container-fluid bg-dark text-bg-dark">
       <div class="row">
         <div class="col-md-5">
           {% if request.vocabid == '' and request.page != 'about' and request.page != 'feedback' %}
             <span class="fs-6 py-3 text-light">Felles vokabularer</span>
           {% else %}
-            <a id="skosmos-logo-top" href="{{ request.lang }}/{% if request.contentLang and request.contentLang != request.lang %}?clang={{ request.contentLang }}{% endif %}{% if request.queryParam('anylang') == 'on' %}{% if request.contentLang == request.lang %}?{% else %}&{% endif %}anylang=on{% endif %}">
-              <h2 class="visually-hidden">Skosmos</h2>
-            </a>
+            <a id="skosmos-logo-top" href="{{ request.lang }}/{% if request.contentLang and request.contentLang != request.lang %}?clang={{ request.contentLang }}{% endif %}{% if request.queryParam('anylang') == 'on' %}{% if request.contentLang == request.lang %}?{% else %}&{% endif %}anylang=on{% endif %}"
+               aria-label="{% if GlobalConfig.serviceName is defined %}{{ GlobalConfig.serviceName }}{% else %}Skosmos{% endif %}"></a>
           {% endif %}
             </div>
             <div class="col-md-7 text-end px-4">
@@ -87,11 +86,7 @@
         </div>
         {% else %}
         <div class="col-7 px-3">
-          {% if pageType == 'vocab-home' %}
-            <h1 class="fw-bold" id="vocab-title"><a class="text-decoration-none" href="{% if request.vocabid != '' %}{{ request.vocabid  }}/{% endif %}{{ request.lang }}/{% if request.contentLang != request.lang %}?clang={{ request.contentLang }}{% endif %}">{{ request.vocab.title(request.contentLang) }}</a></h1>
-          {% else %}
-            <h2 class="fw-bold" id="vocab-title"><a class="text-decoration-none" href="{% if request.vocabid != '' %}{{ request.vocabid  }}/{% endif %}{{ request.lang }}/{% if request.contentLang != request.lang %}?clang={{ request.contentLang }}{% endif %}">{{ request.vocab.title(request.contentLang) }}</a></h2>
-          {% endif %}
+          <h1 class="fw-bold" id="vocab-title"><a class="text-decoration-none" href="{% if request.vocabid != '' %}{{ request.vocabid  }}/{% endif %}{{ request.lang }}/{% if request.contentLang != request.lang %}?clang={{ request.contentLang }}{% endif %}">{{ request.vocab.title(request.contentLang) }}</a></h1>
         </div>
         <div class="col-5">
           <div id="search-vocab"></div>
