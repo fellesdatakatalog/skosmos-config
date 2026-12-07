@@ -34,13 +34,18 @@ jobs:
     strategy:
       matrix:
         app_name: [skosmos,skosmos-store]
+    permissions:
+      contents: read
+      id-token: write
     uses: Informasjonsforvaltning/workflows/.github/workflows/kustomize-deploy.yaml@main
     with:
       app_name: ${{ matrix.app_name }}
       environment: demo
       cluster: digdir-fdk-dev
+      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      DIGDIR_FDK_AUTODEPLOY: ${{ secrets.DIGDIR_FDK_DEV_AUTODEPLOY }}
+      WIF_PROVIDER: ${{ secrets.DIGDIR_FDK_DEV_WIF_PROVIDER }}
+      DEPLOY_SA: ${{ secrets.DIGDIR_FDK_DEV_DEPLOY_SA }}
       SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
