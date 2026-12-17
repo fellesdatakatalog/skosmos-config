@@ -25,7 +25,7 @@ public class IntegrationTest {
     void countCurrentLOSTriples() throws Exception {
         String response = TestQuery.sendQuery(countQuery("https://id.norge.no/los"));
         Integer result = getCountFromSelectResponse(response);
-        Assertions.assertEquals(697, result);
+        Assertions.assertEquals(769, result);
     }
 
     @Test
