@@ -48,7 +48,6 @@ jobs:
       app_name: ${{ matrix.app_name }}
       environment: staging
       cluster: digdir-fdk-dev
-      workload_identity: true
       monorepo_app: true
     secrets:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
